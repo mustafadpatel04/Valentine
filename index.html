@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>💘 Atiya?</title>
+  <title> Atiya?</title>
   <style>
     html, body {
       height: 100%;
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at top, #1a0033, #050010 60%, #000 100%);
+      background:
+	   radial- gradient(circle at top, rgba(255,255,255,0.15), transparent 40%),
+	   linear-gradient(135deg, #ff5f8f, #ff2f68, #c9184a);
       color: white;
       overflow: hidden;
     }
@@ -52,19 +54,20 @@
 
   <div class="wrap">
     <div class="card">
-      <h1 id="title">💘 Hey Atiya</h1>
-      <p id="msg">So I ran out of normal ideas…
-and decided to code instead.
+      <h1 id="title">Hey Atiya💘</h1>
+      <p id="msg">I'm sorry I messed up the first time,
+	  but would you give me the honour of being your valentine?
+	  (hopefully you say yes)
 
-Will you be my Valentine? 😌❤️</p>
+Will you be my Valentine?❤️</p>
 
       <div class="btns">
         <!-- Inline onclick = YES will work no matter what -->
-        <button class="yes" id="yesBtn" onclick="sayYes()">Yes duh 🙄❤️</button>
-        <button class="no"  id="noBtn">No (not an option)</button>
+        <button class="yes" id="yesBtn" onclick="sayYes()">Yes❤️</button>
+        <button class="no"  id="noBtn">No (catch me if you can!)</button>
       </div>
 
-      <div class="tiny">(P.S. the “No” button is kinda shy)</div>
+      <div class="tiny">(The “No” button is kinda shy and runs away like how you run away from me)</div>
     </div>
   </div>
 
@@ -131,6 +134,7 @@ Will you be my Valentine? 😌❤️</p>
     const msg   = document.getElementById("msg");
     const yesBtn = document.getElementById("yesBtn");
     const noBtn  = document.getElementById("noBtn");
+	let disableNoMove = false;
 
     // This function is called directly by the YES button (inline)
     function sayYes() {
@@ -139,20 +143,25 @@ Will you be my Valentine? 😌❤️</p>
         setTimeout(() => burst(Math.random()*W, (Math.random()*H*0.6)+40, 110), i * 120);
       }
 
-      title.textContent = "OKAY IT’S A DATE 😭💞";
+      title.textContent = "Well finally we got a date (should we order tofu?)";
       msg.textContent =
-        "I knew you’d say yes 😌\n\n" +
-        "Congratulations Atiya, you are now officially stuck with me this Valentine’s.\n" +
-        "I’ll plan it, you just show up and look cute ❤️";
+        "Well we both know i'm irresistible so I knew you'd say yes. \n\n" +
+        "Thank you for letting me be your valentine.\n" +
+        "I’m sorry we're not able to spend it together in person but i'm hoping one day we will. ❤️";
 
       yesBtn.style.display = "none";
-      noBtn.textContent = "Still yes 😌";
-      noBtn.style.position = "static";
+      noBtn.style.display = "none";
+	  // Disable runaway behavior after yes
+	  noBtn.onmouseenter = null;
+	  noBtn.onclick = null;
+	  noBtn,ontouchstart= null;
+	  
     }
     window.sayYes = sayYes; // make sure it’s available
 
     // Runaway NO button
     function moveNoButton() {
+	if (disableNoMove) return;
       const pad = 18;
       const maxX = window.innerWidth - noBtn.offsetWidth - pad;
       const maxY = window.innerHeight - noBtn.offsetHeight - pad;
